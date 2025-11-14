@@ -1,0 +1,14 @@
+[Unit]
+Description=Gunicorn instance to serve Flask Python Project
+After=network.target
+
+[Service]
+User=cubinez85
+Group=www-data
+WorkingDirectory=/var/www/flask_python_project
+Environment="PATH=/var/www/flask_python_project/venv/bin"
+ExecStart=/var/www/flask_python_project/venv/bin/gunicorn --workers 3 --bind unix:flask_app.sock -m 007 app:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
