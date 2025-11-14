@@ -1,0 +1,13 @@
+server {
+    listen 80;
+    server_name data-analytic.cubinez.ru;  # или ваш IP/домен
+
+    location / {
+        include proxy_params;
+        proxy_pass http://unix:/var/www/flask_python_project/flask_app.sock;
+    }
+
+    location /static {
+        alias /var/www/flask_python_project/static;
+    }
+}
