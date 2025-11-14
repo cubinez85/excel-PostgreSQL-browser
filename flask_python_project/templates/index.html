@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Данные из Excel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+    <h1>📊 Данные из Excel-файлов</h1>
+    <p>Последнее обновление: <span id="last-update">при старте сервера</span></p>
+    <button onclick="reloadData()">🔄 Обновить данные из Excel</button>
+
+    <h2>💰 Зарплаты</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Год</th>
+                <th>Месяц</th>
+                <th>Должность</th>
+                <th>Зарплата</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in salaries %}
+            <tr>
+                <td data-label="Год">{{ s.year }}</td>
+                <td data-label="Месяц">{{ s.month }}</td>
+                <td data-label="Должность">{{ s.position }}</td>
+                <td data-label="Зарплата">{{ s.salary }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>🛒 Продажи</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Дата</th>
+                <th>Категория</th>
+                <th>Подкатегория</th>
+                <th>Цена</th>
+                <th>Кол-во</th>
+                <th>Регион</th>
+                <th>Оплата</th>
+                <th>Доставка (дни)</th>
+                <th>Рейтинг</th>
+                <th>Сумма</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in sales %}
+            <tr>
+                <td data-label="Дата">{{ s.sale_date.strftime('%Y-%m-%d') }}</td>
+                <td data-label="Категория">{{ s.category }}</td>
+                <td data-label="Подкатегория">{{ s.subcategory }}</td>
+                <td data-label="Цена">{{ s.unit_price }}</td>
+                <td data-label="Кол-во">{{ s.quantity }}</td>
+                <td data-label="Регион">{{ s.region }}</td>
+                <td data-label="Оплата">{{ s.payment_method }}</td>
+                <td data-label="Доставка">{{ s.delivery_days }}</td>
+                <td data-label="Рейтинг">{{ s.rating }}</td>
+                <td data-label="Сумма">{{ s.total_amount }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <script>
+        function reloadData() {
+            fetch('/reload', { method: 'POST' })
+                .then(res => res.json())
+                .then(data => {
+                    const now = new Date().toLocaleString('ru-RU');
+                    document.getElementById('last-update').textContent = now + ' (ручное обновление)';
+                    if (data.status === 'success') {
+                        location.reload();
+                    } else {
+                        alert('Нет изменений в Excel-файлах.');
+                    }
+                });
+        }
+    </script>
+</body>
+</html>
